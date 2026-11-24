@@ -15,6 +15,7 @@ test('portfolio UI interactions and server rendering', async (t) => {
     await t.test('HTML contains the content before JavaScript runs', async () => {
       const html = await (await fetch(baseUrl)).text();
       assert.match(html, /<h1/);
+      assert.match(html, /<html[^>]*data-theme="dark"/);
       assert.match(html, /Frontend Developer/);
       assert.ok((html.match(/<article/g) ?? []).length >= 6);
     });
@@ -257,7 +258,20 @@ test('portfolio UI interactions and server rendering', async (t) => {
       );
       assert.equal(focused, 0);
     });
-    await t.test('theme cookie restores dark mode and the switch persists changes', async () => {
+    await t.test('new visitors default to dark and saved theme choices survive reloads', async () => {
+      await call('Network.deleteCookies', { name: 'theme', url: baseUrl });
+      await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+      await navigate('/');
+      await waitFor(
+        'document.documentElement.dataset.theme === "dark" && document.querySelector("input[role=switch]").checked',
+      );
+      await evaluate(`document.querySelector('input[role=switch]').click()`);
+      await waitFor('document.documentElement.dataset.theme === "light"');
+      assert.equal(await evaluate('document.cookie.includes("theme=light")'), true);
+      await navigate('/');
+      await waitFor(
+        'document.documentElement.dataset.theme === "light" && !document.querySelector("input[role=switch]").checked',
+      );
       await call('Network.setCookie', { name: 'theme', value: 'dark', url: baseUrl, path: '/' });
       await navigate('/');
       await waitFor(

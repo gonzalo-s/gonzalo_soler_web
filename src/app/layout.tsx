@@ -47,12 +47,12 @@ export default async function RootLayout({
   const footerLinks = sections.filter((section) => section.isFooter);
 
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.dataset.theme=/(?:^|;\\s*)theme=dark(?:;|$)/.test(document.cookie)?'dark':'light';",
+              "document.documentElement.dataset.theme=/(?:^|;\\s*)theme=light(?:;|$)/.test(document.cookie)?'light':'dark';",
           }}
         />
       </head>

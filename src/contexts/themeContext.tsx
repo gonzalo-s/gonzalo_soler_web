@@ -12,7 +12,7 @@ export function ThemeContextProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('dark');
   useEffect(() => {
     const cookie = Cookies.get('theme');
-    const initial: Theme = cookie === 'dark' ? 'dark' : 'light';
+    const initial: Theme = cookie === 'light' ? 'light' : 'dark';
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
   }, []);
