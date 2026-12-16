@@ -4,7 +4,7 @@ import Heading from '@/components/atoms/Heading/Heading';
 import HighlightedText from '@/components/atoms/HighlightedText/HighlightedText';
 import Technologies from '@/components/organisms/Technologies/Technologies';
 import Button from '@/components/atoms/Button/Button';
-import Image from 'next/image';
+import FallbackImage from '@/components/atoms/FallbackImage/FallbackImage';
 import styles from './project.module.scss';
 import { ICONS } from '@/constants/icons';
 
@@ -23,8 +23,9 @@ export default function ProjectDetails({ project }: { project: ProjectData }) {
           />
         </p>
         <div className={styles['project-page__header__image']}>
-          <Image
+          <FallbackImage
             src={project.image.src}
+            fallbackSrc={project.image.fallbackSrc}
             alt={project.image.alt}
             width={1200}
             height={750}

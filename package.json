@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "sync:images": "node scripts/syncDriveImages.mjs",
+    "prebuild": "npm run sync:images",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

@@ -3,6 +3,8 @@ import type { StackIconProps } from '@/types/technology';
 import getHrefGuard from '../utils/getHrefGuard';
 import { replaceEscapedNewlines } from '../utils/replaceEscapedNewlines';
 import { buildIcon } from '../utils/resolveIcon';
+import { getImageFallback } from '../utils/getImageFallback';
+import { toDriveImageUrl } from '@/lib/ui/driveDownloadUrl';
 import type { CsvProjectRow, CsvProjectGoalRow, CsvProjectStackRow, CsvProjectExampleLinkRow } from '../types/csvTypes';
 
 export async function parseProject(
@@ -39,7 +41,7 @@ export async function parseProject(
     description: replaceEscapedNewlines(p.description),
     shortDescription: p.shortDescription,
     goalsDetail: replaceEscapedNewlines(p.goalsDetail),
-    image: { src: p.imageSrc, alt: p.imageAlt },
+    image: { src: toDriveImageUrl(p.imageSrc), alt: p.imageAlt, fallbackSrc: getImageFallback(p.slug) },
     cta: {
       text: p.ctaText,
       href: getHrefGuard({ hrefType: p.ctaHrefType, hrefValue: p.ctaHrefValue }),

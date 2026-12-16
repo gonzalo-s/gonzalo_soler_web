@@ -97,6 +97,7 @@ export type Project = {
   image: {
     src: string;
     alt: string;
+    fallbackSrc?: string;
   };
   cta: ButtonProps;
   goalsDetail: string;
