@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import FallbackImage from '@/components/atoms/FallbackImage/FallbackImage';
 import Surface from '@/components/atoms/Surface/Surface';
 import ChipList from '@/components/molecules/ChipList/ChipList';
 import type { Project } from '@/types/sections';
@@ -16,8 +16,9 @@ export default function ProjectCard({ project }: { project: Project }) {
         aria-label={`View project: ${project.title}`}
       >
         <div className={styles.card__content__media}>
-          <Image
+          <FallbackImage
             src={project.image.src}
+            fallbackSrc={project.image.fallbackSrc}
             alt={project.image.alt}
             className={styles.card__content__media__image}
             fill
